@@ -1,6 +1,6 @@
 <?php include 'templates/header.php'; ?>
 
-<form id="registrationForm" action="" method="">
+<form id="registrationForm" action="includes/users/register.php" method="POST">
     <div class="container border rounded-5 mt-8 px-8 main">
         <div class="row my-5">
             <div class="col d-flex justify-content-center">

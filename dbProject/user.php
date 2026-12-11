@@ -26,7 +26,7 @@
                             <label for="username">Username:</label>
                         </div>
                         <div class="col-9 form-field">
-                            <input type="text" id="username" name="username" placeholder="joeborg" class="form-control rounded-3" disabled>
+                            <input type="text" id="username" name="username" placeholder="joeborg"  class="form-control rounded-3" disabled value=<?php echo $user['email'];?>>
                         </div>
                     </div>
 

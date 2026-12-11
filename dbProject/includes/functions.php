@@ -41,5 +41,49 @@ function loadUser($conn,$userId){
 
 }
 
+function register($conn,$username,$firstName,$lastName,$dob,$email,$password){
+    $sql = "INSERT INTO user (username,firstName,lastName,dob,email,password,userTypeId) VALUES(?,?,?,?,?,?,?);";
+
+    $stmt = mysqli_stmt_init($conn);
+
+    if(!mysqli_stmt_prepare($stmt,$sql)){
+        header("location: ../register.php");
+        exit();
+    }
+
+    $userTypeId = 2;
+    mysqli_stmt_bind_param($stmt,"ssssssi",@username,$username,$firstName,$lastName,$dob,$email,$password,$userTypeId);
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+}
+
+
+function emptyRegistrationInput($username.$firstName,$lastName,$dob,$email,$password,$confirmPassword){
+            if(empty($username) || empty($firstName) || empty($lastName) || empty($dob) || empty($password) || empty($confirmPassword)){
+                return true;
+            }
+
+
+}
+
+function passwordMatch($password,$confirmPassword){
+    if($password == $confirmPassword){
+        return true;
+        }
+}
+
+function invalidUsername($username){
+    // allow letters and numbers, but nothing else
+    if(!preg_match("/^[a-zA-Z0-9]*$/",$username)){
+        return true;
+    }
+}
+
+function invalidEmail($email){
+    if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+        return true;
+    }
+}
 
 ?>

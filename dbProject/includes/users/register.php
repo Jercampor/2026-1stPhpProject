@@ -1,0 +1,50 @@
+<?php
+    $serverRoot = $_SERVER['DOCUMENT_ROOT']."/2026-1stPhpProject/dbProject/";
+
+    require_once $serverRoot."includes/dbh.php";
+    require_once $serverRoot."includes/functions.php";
+
+
+    if(!isset($_POST["submit"])){
+        header("location: ../../register.php");
+        exit();
+    }
+    else{
+        print_r($_POST);
+        $username = $_POST["username"];
+        $firstName = $_POST["firstName"];
+        $lastName = $_POST["lastName"];
+        $dob = $_POST["dob"];
+        $email = $_POST["email"];
+        $password = $_POST["password"];
+        $confirmPassword = $_POST["confirmPassword"];
+
+        // form validation to go here!
+
+        $error = "";
+        if(emptyRegistrationInput($username.$firstName,$lastName,$dob,$email,$password,$confirmPassword)){
+            $error = $error."emptyinput=true&";
+        }
+        if(!passwordsMatch($password,$confirmPassword)){
+            $error = $error."passwprdsdonotmatch=true&";
+        }
+        if(invalidUsername($username)){
+            $error = $error."Invalidusername=true&";
+        }
+        if (invalidEmail($email)){
+            $error = $error."invalidemail=true&";
+        }
+
+        //
+
+
+        register($conn,$username,$firstName,$lastName,$dob,$email,$password);
+
+        header("location: ../../register.php?success=true");
+        exit();
+
+
+        
+    }
+
+?>
